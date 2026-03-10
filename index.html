@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Твои Волшебные Эффекты</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;500;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Comfortaa', cursive;
+            background-image: 
+                linear-gradient(rgba(255, 240, 245, 0.7), rgba(255, 240, 245, 0.7)),
+                url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            color: #5d4357;
+        }
+
+        /* Эффект мерцающих звезд */
+        .stars-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        /* Падающие лепестки */
+        .petal {
+            position: fixed;
+            font-size: 22px;
+            z-index: 2;
+            pointer-events: none;
+            animation: fall 12s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; transform: translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.8; }
+            100% { top: 110%; transform: translateX(100px) rotate(360deg); opacity: 0; }
+        }
+
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Шапка */
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 50px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 15px 35px rgba(255, 182, 193, 0.2);
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2em, 6vw, 3.8em);
+            color: #8b4789;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            font-style: italic;
+        }
+
+        .header p {
+            font-size: 1.4em;
+            color: #a36a9e;
+            letter-spacing: 2px;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+
+        /* Карточки "Стеклянный восторг" */
+        .card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border-radius: 30px;
+            padding: 35px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px rgba(218, 112, 214, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.01);
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .badge {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ffd1dc, #b19cd9);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.4em;
+            transform: rotate(-10deg);
+            box-shadow: 3px 3px 10px rgba(177, 156, 217, 0.4);
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6em;
+            color: #704264;
+        }
+
+        .prompt-text {
+            font-size: 0.95em;
+            line-height: 1.8;
+            color: #4a4a4a;
+            white-space: pre-line; /* Сохраняет переносы строк */
+            text-align: justify;
+        }
+
+        /* Кнопка скопировать */
+        .copy-btn {
+            margin-top: 15px;
+            padding: 8px 15px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid #b19cd9;
+            border-radius: 10px;
+            color: #704264;
+            cursor: pointer;
+            font-family: 'Comfortaa', cursive;
+            font-size: 0.85em;
+            transition: 0.3s;
+        }
+
+        .copy-btn:hover {
+            background: #b19cd9;
+            color: white;
+        }
+
+        /* Главная кнопка */
+        .fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            color: white;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 100px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 154, 158, 0.5);
+            z-index: 1000;
+        }
+
+        @media print {
+            .fab, .stars-container, .petal, .copy-btn { display: none; }
+            .card { break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="stars-container" id="starField"></div>
+
+<div class="petal" style="left: 10%; animation-delay: 0s;">🌸</div>
+<div class="petal" style="left: 30%; animation-delay: 2s;">✨</div>
+<div class="petal" style="left: 50%; animation-delay: 4s;">💮</div>
+<div class="petal" style="left: 70%; animation-delay: 1s;">🌸</div>
+<div class="petal" style="left: 90%; animation-delay: 3s;">✨</div>
+
+<div class="container">
+    <div class="header">
+        <h1>✨ Магия твоих эффектов ✨</h1>
+        <p>— Полная коллекция —</p>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="badge">1</div>
+            <div class="card-title">🖼️ Стеклянная ажурная рамка</div>
+        </div>
+        <div class="prompt-text" id="p1">Отредактируй изображение. Добавь стеклянную ажурную рамку строго по периметру фотографии. Рамка должна идти точно вдоль границ изображения и касаться краёв кадра, как настоящая фоторамка. Фотография находится внутри рамки, рамка обрамляет изображение. Рамка не должна быть отдельным объектом, она является частью края изображения. Между рамкой и фотографией нет пустого отступа. Стекло полупрозрачное, с мягким эффектом glassmorphism, тонкие световые грани, лёгкие отражения стекла. Ажурные декоративные узоры выполнены из тонкого стекла. Frame aligned exactly with the image border. The frame touches the edges of the image. No empty margin between frame and image. Integrated photo frame. Стиль — элегантная стеклянная фоторамка.</div>
+        <button class="copy-btn" onclick="copyText('p1')">Скопировать промпт</button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="badge">2</div>
+            <div class="card-title">📄 Разорванная кремовая бумага</div>
+        </div>
+        <div class="prompt-text" id="p2">Создай эффект torn paper reveal. Лист бумаги плотно и полностью заполняет весь кадр. Бумага плотная, дизайнерская, тёплого кремового оттенка с лёгкой текстурой акварельной бумаги. В центре бумаги сделан неровный разрыв квадратной формы. Края разрыва рваные, объёмные, с тенями и волокнами бумаги. Через разрыв видно фотографию. Никакого фона за пределами бумаги. The tear opening has a rough square shape, not circular. Стиль — реалистичный torn paper effect.</div>
+        <button class="copy-btn" onclick="copyText('p2')">Скопировать промпт</button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="badge">3</div>
+            <div class="card-title">🌀 3D Выход за рамку</div>
+        </div>
+        <div class="prompt-text" id="p3">Отредактируй изображение. Добавь тонкую минималистичную рамку по периметру фотографии. Фотография находится внутри рамки, как в фоторамке. Исходная фотография сохраняется полностью, фон изображения не удаляется и не заменяется. Главный объект изображения частично выходит за пределы рамки, перекрывая её край. Объект пересекает границу рамки, создавая эффект глубины и трёхмерности. Рамка остаётся на заднем плане, а выступающая часть объекта находится перед рамкой. Добавь мягкую реалистичную тень для усиления объёма. Фон за пределами рамки — мягкий однотонный цвет с лёгким градиентом (пыльно-розовый / тёплый бежевый / светло-оранжевый). Background inside the frame must remain unchanged. Без текста.</div>
+        <button class="copy-btn" onclick="copyText('p3')">Скопировать промпт</button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="badge">4</div>
+            <div class="card-title">☕ Фото-мокап на столе</div>
+        </div>
+        <div class="prompt-text" id="p4">Сделай реалистичный фото-мокап. Изображение должно выглядеть как напечатанная фотография, лежащая на поверхности стола из светлого дерева, на котором стоит ваза с тюльпанами под цвет воздушных шариков, лежит ручка и очки. Добавь мягкую тень.</div>
+        <button class="copy-btn" onclick="copyText('p4')">Скопировать промпт</button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="badge">5</div>
+            <div class="card-title">💨 Кинематографичный распад (Disintegration)</div>
+        </div>
+        <div class="prompt-text" id="p5">Отредактируй изображение. Создай художественный эффект photo disintegration / particle dispersion. Края изображения постепенно распадаются на тысячи мелких частиц, которые разлетаются в сторону. Частицы должны выглядеть как фрагменты самой фотографии, повторяя её цвета и текстуры. Центральная часть изображения остаётся чёткой, резкой и полностью сохранённой. Распад начинается с одного края изображения и постепенно переходит в поток частиц, создавая ощущение движения. Частицы становятся всё более лёгкими и мелкими, постепенно растворяясь в воздухе. Добавь мягкую глубину резкости и ощущение движения частиц. Фон чистый и минималистичный. Стиль — cinematic photo disintegration effect, particle dispersion, fragments flying away from the image, high detail, dramatic visual effect.</div>
+        <button class="copy-btn" onclick="copyText('p5')">Скопировать промпт</button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="badge">6</div>
+            <div class="card-title">📜 Постер с загнутыми диагоналями</div>
+        </div>
+        <div class="prompt-text" id="p6">Создай эффект бумажного постера. Изображение выглядит как бумажный лист, приклеенный к поверхности. Загнут верхний правый и нижний левый угол. Остальные углы ровные. Добавь мягкие тени под загнутыми углами, чтобы создать реалистичный эффект отрыва бумаги. Эффект натуральной бумажной текстуры.</div>
+        <button class="copy-btn" onclick="copyText('p6')">Скопировать промпт</button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="badge">7</div>
+            <div class="card-title">🎨 Художественный выход красок</div>
+        </div>
+        <div class="prompt-text" id="p7">Создай художественный эффект. Краски из изображения должны выходить за пределы рамки, как будто краска выливается наружу. Стиль — художественный постер. Без текста.</div>
+        <button class="copy-btn" onclick="copyText('p7')">Скопировать промпт</button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="badge">8</div>
+            <div class="card-title">🌫️ Появление из мягкого дыма</div>
+        </div>
+        <div class="prompt-text" id="p8">Создай атмосферную композицию. Фотография должна постепенно появляться из мягкого дыма. Края изображения растворяются в дыме.</div>
+        <button class="copy-btn" onclick="copyText('p8')">Скопировать промпт</button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="badge">9</div>
+            <div class="card-title">✨ Огни боке (Bokeh Lights)</div>
+        </div>
+        <div class="prompt-text" id="p9">Создай атмосферный эффект bokeh lights. Вокруг фотографии появляются мягкие размытые световые круги, как огни боке. Световые круги полупрозрачные, разных размеров, с мягким свечением. Основная фотография остаётся чёткой. Боке мягко накладывается на изображение, создавая ощущение глубины и атмосферного света. Цвета боке гармонируют с цветами изображения. Стиль — мягкий художественный световой эффект.</div>
+        <button class="copy-btn" onclick="copyText('p9')">Скопировать промпт</button>
+    </div>
+
+</div>
+
+<button class="fab" onclick="window.print()">✨ Сохранить в PDF</button>
+
+<script>
+    // Создание мерцающих звезд
+    const field = document.getElementById('starField');
+    for (let i = 0; i < 50; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 4 + 'px';
+        star.style.width = size;
+        star.style.height = size;
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 5 + 's';
+        field.appendChild(star);
+    }
+
+    function copyText(id) {
+        const text = document.getElementById(id).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            alert('Промпт скопирован!');
+        });
+    }
+</script>
+
+</body>
+</html>
